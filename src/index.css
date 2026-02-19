@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --color-netflix-red: #e50914;
+  --color-netflix-red-hover: #f40612;
+  --color-netflix-dark: #141414;
+  --color-netflix-darker: #0a0a0a;
+  --color-netflix-gray: #333333;
+  --color-netflix-light-gray: #737373;
+  --color-netflix-card: #181818;
+  --color-netflix-card-hover: #252525;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  height: 4px;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth scroll for movie rows */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Netflix gradient overlay */
+.hero-gradient {
+  background: linear-gradient(to top,
+      rgba(20, 20, 20, 1) 0%,
+      rgba(20, 20, 20, 0.8) 15%,
+      rgba(20, 20, 20, 0.4) 40%,
+      rgba(20, 20, 20, 0.1) 60%,
+      rgba(20, 20, 20, 0) 100%);
+}
+
+.hero-gradient-left {
+  background: linear-gradient(to right,
+      rgba(20, 20, 20, 0.95) 0%,
+      rgba(20, 20, 20, 0.7) 30%,
+      transparent 60%);
+}
+
+/* Movie card hover animation */
+.movie-card {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+/* Row scroll arrows */
+.row-arrow {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.movie-row-container:hover .row-arrow {
+  opacity: 1;
+}
+
+/* Auth page background */
+.auth-bg {
+  background: linear-gradient(rgba(0, 0, 0, 0.7),
+      rgba(0, 0, 0, 0.7)),
+    url('https://assets.nflxext.com/ffe/siteui/vlv3/f268d374-734d-474f-ad13-af5ba87ef9fc/web/IN-en-20250210-TRIFECTA-perspective_92338d2c-de40-4a11-b4e6-51b8e894803e_large.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
